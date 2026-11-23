@@ -1,3 +1,45 @@
+const english = document.documentElement.lang === 'en';
+const playerText = english ? {
+  bufferedClick: 'Buffering complete. Click play.',
+  clickPlay: 'Press play to watch.',
+  playBuffered: 'Play buffered video',
+  buffer: 'Buffer before playing',
+  cancelled: 'Buffering cancelled. Press play to continue.',
+  cancel: 'Cancel buffering',
+  buffering: percent => `Buffering ${percent}%`,
+  buffered: 'Buffering complete.',
+  retry: 'Retry buffering',
+  interrupted: 'Buffering was interrupted. Retry or press play to continue.',
+  hd: 'Open HD video',
+  position: (index, total) => `Short ${index} of ${total}`,
+  reference: 'Switch to the 0:54 reference edit',
+  custom: 'Switch to the 2:09 custom graphics edit',
+  endedNext: 'Video finished. You can play the next sample.',
+  ended: 'Video finished.',
+  copied: 'Email copied: ',
+  copiedButton: 'Copied',
+  copyFallback: 'Select and copy this email address: '
+} : {
+  bufferedClick: '缓冲完成，点击播放。',
+  clickPlay: '点击画面上的播放按钮开始观看。',
+  playBuffered: '播放已缓冲视频',
+  buffer: '先缓冲再播放',
+  cancelled: '已取消缓冲，可点击画面播放。',
+  cancel: '取消缓冲',
+  buffering: percent => `正在缓冲 ${percent}%`,
+  buffered: '缓冲完成。',
+  retry: '重试缓冲',
+  interrupted: '缓冲中断，可重试或点击画面直接播放。',
+  hd: '单独打开高清版 ↗',
+  position: (index, total) => `短视频 ${index} / ${total}`,
+  reference: '切换到 0:54 复刻版 ↗',
+  custom: '切换到 2:09 自制包装版 ↗',
+  endedNext: '本条已播放完，可选择下一条作品。',
+  ended: '本条已播放完。',
+  copied: '邮箱已复制：',
+  copiedButton: '已复制',
+  copyFallback: '请长按或选择邮箱地址复制：'
+};
 const works = {
   'mask-stick': {title:'棒状面膜 · 省事直涂',category:'美妆带货 / 素材剪辑练习',src:'assets/mask-stick.mp4',poster:'assets/mask-turn.jpg',portrait:true,note:'“一转”“一涂”分别落在旋出膏体和上脸的动作上。'},
   'ai-question': {title:'AI 选股 · 先换个问法',category:'知识口播 / 素材剪辑练习',src:'assets/ai-question.mp4',poster:'assets/ai-question-card.jpg',portrait:true,note:'讲者提到回测时，提问卡逐项补上条件和时间范围。'},
@@ -16,6 +58,53 @@ const works = {
     note: '片尾 10:48 的剧组署名为 Art Assistant · Lutao Bian。'
   },
   gap: {title:'罅隙 G A P · 剪辑分析节选',category:'团队短片 / 英文分析节选',src:'assets/gap-analysis.mp4',poster:'assets/gap-poster.jpg',portrait:false,note:'我负责编导、剪辑、调色与声音后期。节选拆解动作衔接与人物反应镜头。'}
+};
+const englishWorks = {
+  'mask-stick': {
+    title: 'Face Mask Stick: Twist & Apply',
+    category: 'Skincare product demo · Practice edit',
+    note: 'Animated captions mark the moment the product twists up and the moment it touches the skin.'
+  },
+  'ai-question': {
+    title: 'AI Stock Picks: Ask a Better Question',
+    category: 'Talking-head explainer · Practice edit',
+    note: 'As the presenter mentions backtesting, the prompt card reveals the criteria and time frame one at a time.'
+  },
+  'olay-short': {
+    title: 'OLAY Mother & Daughter Skincare: Reference Edit',
+    category: 'Independent practice edit',
+    note: 'I recreated the portrait inset from the reference and used separate text treatments for dialogue captions and animated keywords.'
+  },
+  jacket: {
+    title: 'Textured Collared Jacket',
+    category: 'Product demo · Independent practice edit',
+    note: 'Detail shots of the fabric and collar lead into colour options and a brief sizing guide.'
+  },
+  education: {
+    title: 'Supporting Kids After a Setback',
+    category: 'Talking-head explainer · Practice edit',
+    note: 'Key captions highlight the advice on supporting a child after an exam setback, and a final text card closes the piece.'
+  },
+  olay: {
+    title: 'OLAY Mother & Daughter Skincare: Custom Graphics Edit',
+    category: 'Motion graphics · Independent practice edit',
+    note: 'I designed new graphics for the same footage and kept the reference edit’s audio mix.'
+  },
+  london: {
+    title: 'London in Motion',
+    category: 'City film · Personal project',
+    note: 'This 17-second portrait of a London street begins and ends at the same pedestrian crossing signal.'
+  },
+  rat: {
+    title: 'RAT',
+    category: 'UK narrative short · Art assistant',
+    note: 'The end credits at 10:48 list me as “Art Assistant · Lutao Bian.”'
+  },
+  gap: {
+    title: 'GAP: Editing Breakdown',
+    category: 'Team short film · English on-screen notes',
+    note: 'I wrote, directed, edited, graded and handled sound post-production. This breakdown looks at cuts on action and reaction shots.'
+  }
 };
 const shortOrder = ['olay-short','ai-question','mask-stick','jacket','education'];
 // Exact release sizes also detect truncated files or a host that returns an HTML page.
@@ -71,9 +160,9 @@ function playCurrent() {
     if (revision !== loadRevision || !dialog.open ||
         source !== video.getAttribute('src') || reason.name === 'AbortError') return;
     if (reason.name === 'NotAllowedError') {
-      showStatus(blobUrl ? '缓冲完成，点击播放。' : '点击画面上的播放按钮开始观看。');
+      showStatus(blobUrl ? playerText.bufferedClick : playerText.clickPlay);
       if (blobUrl) {
-        bufferButton.textContent = '播放已缓冲视频';
+        bufferButton.textContent = playerText.playBuffered;
         bufferButton.hidden = false;
       }
     } else {
@@ -166,8 +255,8 @@ bufferButton.addEventListener('click', async () => {
   if (download) {
     stopDownload();
     restoreSource(playbackSource);
-    bufferButton.textContent = '先缓冲再播放';
-    showStatus('已取消缓冲，可点击画面播放。');
+    bufferButton.textContent = playerText.buffer;
+    showStatus(playerText.cancelled);
     return;
   }
   const media = smallMedia[currentKey];
@@ -182,8 +271,8 @@ bufferButton.addEventListener('click', async () => {
   video.load();
   pendingSeek = null;
   error.hidden = true;
-  bufferButton.textContent = '取消缓冲';
-  showStatus('正在缓冲 0%');
+  bufferButton.textContent = playerText.cancel;
+  showStatus(playerText.buffering(0));
   const current = () => download === controller && loadRevision === revision && dialog.open;
   let progress = 0;
   let inactivityTimer;
@@ -199,7 +288,7 @@ bufferButton.addEventListener('click', async () => {
       const percent = Math.min(99, Math.floor(received * 100 / media.bytes));
       if (percent > progress) {
         progress = percent;
-        showStatus(`正在缓冲 ${percent}%`);
+        showStatus(playerText.buffering(percent));
       }
     });
     if (!current()) return;
@@ -207,14 +296,14 @@ bufferButton.addEventListener('click', async () => {
     download = null;
     bufferButton.hidden = true;
     restoreSource(blobUrl);
-    showStatus('缓冲完成。');
+    showStatus(playerText.buffered);
     playCurrent();
   } catch {
     if (!current()) return;
     stopDownload();
     restoreSource(playbackSource);
-    bufferButton.textContent = '重试缓冲';
-    showStatus('缓冲中断，可重试或点击画面直接播放。');
+    bufferButton.textContent = playerText.retry;
+    showStatus(playerText.interrupted);
   } finally {
     clearTimeout(inactivityTimer);
   }
@@ -224,37 +313,38 @@ function shortIndex(){return shortOrder.indexOf(currentKey === 'olay' ? 'olay-sh
 function showWork(key, trigger, startTime = 0){
   const work = works[key];
   if(!work)return;
+  const copy = english ? englishWorks[key] : work;
   if(!dialog.open)lastTrigger = trigger || document.activeElement;
   currentKey = key;
   ++loadRevision;
   video.pause();
   releaseBuffer();
   resumeTime = startTime;
-  document.querySelector('#player-title').textContent = work.title;
-  document.querySelector('#player-category').textContent = work.category;
-  document.querySelector('#player-note').textContent = work.note;
+  document.querySelector('#player-title').textContent = copy.title;
+  document.querySelector('#player-category').textContent = copy.category;
+  document.querySelector('#player-note').textContent = copy.note;
   // Small screens and touch devices use the lighter copy for inline playback.
   const lightPlayback = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches || navigator.connection?.saveData;
   const direct = document.querySelector('#video-direct');
   direct.href = work.src;
-  direct.textContent = '单独打开高清版 ↗';
+  direct.textContent = playerText.hd;
   playbackSource = lightPlayback ? smallMedia[key].file : work.src;
   video.preload = startTime > 0 ? 'auto' : 'none';
   restoreSource(playbackSource);
   bufferButton.hidden = !canBuffer;
-  bufferButton.textContent = '先缓冲再播放';
+  bufferButton.textContent = playerText.buffer;
   video.poster = work.poster;
   video.classList.toggle('portrait',work.portrait);
-  video.setAttribute('aria-label',work.title);
+  video.setAttribute('aria-label',copy.title);
   error.hidden = true;
   status.hidden = true;
   const index = shortIndex();
   navigation.hidden = index < 0;
   previous.disabled = index <= 0;
   next.disabled = index < 0 || index >= shortOrder.length - 1;
-  document.querySelector('#player-position').textContent = index < 0 ? '' : `短视频 ${index + 1} / ${shortOrder.length}`;
+  document.querySelector('#player-position').textContent = index < 0 ? '' : playerText.position(index + 1, shortOrder.length);
   variant.hidden = key !== 'olay' && key !== 'olay-short';
-  variant.textContent = key === 'olay' ? '切换到 0:54 复刻版 ↗' : '切换到 2:09 自制包装版 ↗';
+  variant.textContent = key === 'olay' ? playerText.reference : playerText.custom;
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop = 0;
   document.body.classList.add('player-open');
@@ -285,7 +375,7 @@ dialog.addEventListener('close',()=>{
 });
 video.addEventListener('error',()=>{if(dialog.open && video.getAttribute('src') && video.error)error.hidden=false;});
 video.addEventListener('ended',()=>{
-  status.textContent = shortIndex()>=0 && !next.disabled ? '本条已播放完，可选择下一条作品。' : '本条已播放完。';
+  status.textContent = shortIndex()>=0 && !next.disabled ? playerText.endedNext : playerText.ended;
   status.hidden = false;
 });
 video.addEventListener('playing',()=>{
@@ -307,7 +397,7 @@ copyButton.addEventListener('click',async()=>{
       const copied=document.execCommand('copy');field.remove();
       if(!copied)throw new Error('copy unavailable');
     }
-    copyStatus.textContent='邮箱已复制：'+email;
-    copyButton.innerHTML='已复制 <span aria-hidden="true">✓</span>';
-  } catch {copyStatus.textContent='请长按或选择邮箱地址复制：'+email;}
+    copyStatus.textContent=playerText.copied+email;
+    copyButton.innerHTML=`${playerText.copiedButton} <span aria-hidden="true">✓</span>`;
+  } catch {copyStatus.textContent=playerText.copyFallback+email;}
 });

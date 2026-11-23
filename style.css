@@ -632,3 +632,29 @@ dialog::backdrop { background: #101410dc; }
 @media (orientation: landscape) and (max-height: 540px) {
   .video-stage video.portrait { width: min(100%, 36vh); width: min(100%, 36dvh); }
 }
+
+/* Keep the language switch and longer English labels readable on narrow screens. */
+.site-header .nav-language {
+  color: var(--accent);
+  font-weight: 650;
+}
+.sample-language {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+:lang(en) .version-caption i { flex-shrink: 0; }
+:lang(en) .project-copy { height: auto; min-height: clamp(200px, 17.3vw, 259px); gap: 5px; }
+:lang(en) .card-title { font-size: clamp(24px, 2.6vw, 39px); }
+
+@media (max-width: 700px) {
+  :lang(en) .project-copy { min-height: clamp(160px, 39vw, 208px); }
+}
+@media (max-width: 505px) {
+  html[lang="en"] .site-header { flex-wrap: wrap; gap: 0 12px; padding-top: 7px; }
+  html[lang="en"] .site-header nav { gap: 12px; }
+  html[lang="en"] .selection-head { flex-wrap: wrap; }
+  html[lang="en"] .selection-head > * { white-space: normal; }
+  html[lang="en"] .version-caption { font-size: 12px; }
+}
