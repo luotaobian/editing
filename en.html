@@ -5,21 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
   <meta name="darkreader-lock">
-  <meta name="theme-color" content="#f8f8f4">
+  <meta name="theme-color" content="#f7f6f1">
   <title>Luotao Bian | Video Editing Portfolio</title>
   <meta name="description" content="Video editing portfolio of Luotao Bian, featuring short-form product videos, talking-head edits and narrative film. Available for remote freelance projects.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Luotao Bian | Video Editing Portfolio">
-  <meta property="og:description" content="Two edits of the same OLAY skincare footage, plus product demos, talking-head samples and a narrative editing breakdown.">
+  <meta property="og:description" content="A 48-second hook-first cut and 2:09 full custom edit of OLAY skincare footage, plus a 15-second mask stick demo, AI explainer and narrative editing breakdown.">
   <link rel="alternate" hreflang="zh-CN" href="index.html">
   <link rel="alternate" hreflang="en" href="en.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=language-1">
-  <script src="app.js?v=language-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=polish-1">
+  <script src="app.js?v=polish-1" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#works">Skip to featured work</a>
-  <header class="site-header wrap" id="top">
+  <header class="site-header">
+    <div class="header-inner wrap">
     <a class="identity" href="#top" aria-label="Luotao Bian portfolio home">
       <span class="brand-mark" aria-hidden="true">b</span>
       <span class="identity-signature"><span>Luotao Bian</span><span class="identity-role">Video Editing Portfolio</span></span>
@@ -31,27 +32,34 @@
       <a class="nav-contact" href="#contact">Contact</a>
       <a class="nav-language" href="index.html" lang="zh-CN" hreflang="zh-CN" aria-label="View the Chinese version">中文</a>
     </nav>
+    </div>
   </header>
   <main>
     <section class="work-feature wrap" id="works" aria-labelledby="portfolio-title">
       <div class="feature-copy" id="work-olay">
-        <p class="editor-position">Short-form, talking-head &amp; narrative editing <wbr><span>· Available remotely</span></p>
+        <p class="editor-position"><span>Short-form ads, product demos &amp; talking-head editing <wbr>· Remote freelance</span></p>
         <p class="feature-category">Skincare <span>/</span> Practice edit</p>
         <h1 id="portfolio-title"><span>OLAY</span> Mother &amp; Daughter Skincare</h1>
-        <p class="feature-description">I edited the same conversation two ways. One follows a reference with a portrait inset and animated keywords. The other uses three panels to explain the product while keeping both speakers on screen.</p>
+        <p class="feature-description">From the same mother-and-daughter skincare footage, start with the 48-second hook cut: a 3-panel 7-day test opener, collagen infographic, lift-massage motion graphics and a clean product close. The 2:09 full custom edit is also included.</p>
         <div class="feature-actions">
-          <button class="feature-primary" type="button" data-play="olay-short"><span aria-hidden="true">▶</span> Play Reference Edit <time datetime="PT54S">00:54</time></button>
-          <a class="feature-case" href="#work-gap">See the GAP edit breakdown</a>
+          <button class="feature-primary" type="button" data-play="olay-hook"><span aria-hidden="true">▶</span> Play Hook Cut <time datetime="PT48S">00:48</time></button>
+          <button class="feature-case" type="button" data-play="mask-stick"><span aria-hidden="true">▶</span> Watch Face Mask Stick 00:15</button>
         </div>
       </div>
       <div class="feature-versions">
-        <button class="version-poster" type="button" data-play="olay-short" aria-label="Play the OLAY reference edit, 54 seconds">
-          <img src="assets/olay-feature-reference.jpg" width="720" height="1280" fetchpriority="high" alt="Mother and daughter in a portrait inset over a blurred background, with captions below">
-          <span class="version-caption"><span><i aria-hidden="true">▶</i> Reference edit</span><time datetime="PT54S">00:54</time></span>
+        <button class="version-poster" type="button" data-play="olay-hook" aria-label="Play the OLAY hook cut, 48 seconds">
+          <span class="poster-frame">
+            <img src="assets/olay-hook-poster.jpg" width="720" height="1280" fetchpriority="high" alt="Three-panel split screen showing the 7-day half-face skincare test under a top summary card">
+            <span class="poster-play-badge" aria-hidden="true">▶</span>
+          </span>
+          <span class="version-caption"><span>Hook cut</span><time datetime="PT48S">00:48</time></span>
         </button>
-        <button class="version-poster" type="button" data-play="olay" aria-label="Play the OLAY custom graphics edit, 2 minutes 9 seconds">
-          <img src="assets/olay-feature-original.jpg" width="720" height="1280" alt="Three information panels on a cream background, with the speakers in an inset below">
-          <span class="version-caption"><span><i aria-hidden="true">▶</i> Custom graphics</span><time datetime="PT2M9S">02:09</time></span>
+        <button class="version-poster" type="button" data-play="olay" aria-label="Play the OLAY full custom edit, 2 minutes 9 seconds">
+          <span class="poster-frame">
+            <img src="assets/olay-feature-original.jpg" width="720" height="1280" alt="Three information panels on a cream background, with the speakers in an inset below">
+            <span class="poster-play-badge" aria-hidden="true">▶</span>
+          </span>
+          <span class="version-caption"><span>Full custom edit</span><time datetime="PT2M9S">02:09</time></span>
         </button>
       </div>
     </section>
@@ -63,6 +71,18 @@
       </div>
       <p class="sample-language">These samples retain their original Mandarin dialogue and Chinese on-screen text where applicable.</p>
       <div class="featured">
+        <article id="work-mask-stick">
+          <button class="project-card skincare" type="button" data-play="mask-stick" aria-label="Play Face Mask Stick: Twist &amp; Apply, 15 seconds">
+            <span class="project-copy">
+              <span class="card-type">Product demo · Practice edit</span>
+              <span class="card-title">Face Mask Stick</span>
+              <span class="card-subtitle">Twist &amp; Apply</span>
+              <span class="card-play"><span aria-hidden="true">▶</span> Play <time datetime="PT15S">00:15</time></span>
+            </span>
+            <img src="assets/mask-cover-edit.jpg" width="720" height="1280" alt="An open mint-green clay mask stick held in one hand">
+          </button>
+          <p class="edit-note">Opens with a 2-second visual hook straight into face application, tracks the twist and apply gestures with high-contrast animated callouts, and closes on a clean product CTA.</p>
+        </article>
         <article id="work-ai-question">
           <button class="project-card finance" type="button" data-play="ai-question" aria-label="Play AI Stock Picks: Ask a Better Question, 24 seconds">
             <span class="project-copy">
@@ -74,18 +94,6 @@
             <img src="assets/ai-cover-edit.jpg" width="720" height="1280" alt="Presenter holding a microphone and speaking to camera by a window">
           </button>
           <p class="edit-note">I pulled one question and answer from a longer recording and animated a prompt card showing the backtesting criteria and 10-year window.</p>
-        </article>
-        <article id="work-mask-stick">
-          <button class="project-card skincare" type="button" data-play="mask-stick" aria-label="Play Face Mask Stick: Twist &amp; Apply, 15 seconds">
-            <span class="project-copy">
-              <span class="card-type">Product demo · Practice edit</span>
-              <span class="card-title">Face Mask Stick</span>
-              <span class="card-subtitle">Twist &amp; Apply</span>
-              <span class="card-play"><span aria-hidden="true">▶</span> Play <time datetime="PT15S">00:15</time></span>
-            </span>
-            <img src="assets/mask-cover-edit.jpg" width="720" height="1280" alt="An open mint-green clay mask stick held in one hand">
-          </button>
-          <p class="edit-note">I cut the demo into three steps: twist, apply and rinse. Animated captions land on the first two gestures.</p>
         </article>
       </div>
     </section>
@@ -209,14 +217,29 @@
         </div>
       </section>
       <section class="editor-contact" id="contact" aria-labelledby="editor-contact-title">
-        <h2 class="lower-heading" id="editor-contact-title">Contact</h2>
-        <div class="contact-details">
-          <div class="editor-email">
-            <a href="mailto:luotaobian@gmail.com">luotaobian@gmail.com</a>
-            <button type="button" id="copy-email">Copy email</button>
+        <div>
+          <h2 class="lower-heading" id="editor-contact-title">Contact</h2>
+          <p class="availability">Available remotely · Per-video or project basis</p>
+          <p class="contact-note">When you email or message me on WeChat, include what the video is for, the footage you have, your target runtime and your deadline so we can agree on scope and timing.</p>
+        </div>
+        <div>
+          <div class="contact-channels">
+            <div class="contact-row">
+              <div class="contact-detail">
+                <span class="channel-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Email</span>
+                <a class="contact-value" href="mailto:luotaobian@gmail.com">luotaobian@gmail.com <span aria-hidden="true">↗</span></a>
+              </div>
+              <button class="copy-button copy-button-primary" type="button" data-copy="luotaobian@gmail.com" data-copy-label="Email">Copy email</button>
+            </div>
+            <div class="contact-row">
+              <div class="contact-detail">
+                <span class="channel-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 10a6 6 0 0 0-12 0c0 2 .9 3.5 2.5 4.6L5 17l3-1.3 2 .2"/><path d="M21 14a5 5 0 1 0-3 4.6l2.5.9-.6-2A5 5 0 0 0 21 14Z"/></svg>WeChat</span>
+                <span class="contact-value">Roy-socool</span>
+              </div>
+              <button class="copy-button" type="button" data-copy="Roy-socool" data-copy-label="WeChat ID">Copy WeChat</button>
+            </div>
           </div>
           <p id="copy-status" role="status" aria-live="polite"></p>
-          <p class="contact-note">When you get in touch, tell me what the video is for, what footage you have, the target runtime and your deadline.</p>
         </div>
       </section>
     </div>
@@ -230,7 +253,7 @@
     <div class="dialog-top"><div><p class="eyebrow" id="player-category"></p><h2 id="player-title"></h2></div><button class="close-button" id="close-player" type="button" aria-label="Close video">Close <span aria-hidden="true">×</span></button></div>
     <div class="video-stage"><video id="portfolio-video" controls playsinline preload="none" aria-label="Portfolio video player"></video></div>
     <nav class="player-navigation" id="player-navigation" aria-label="Browse short-form videos"><button id="previous-video" type="button">Previous</button><span id="player-position" aria-live="polite"></span><button id="next-video" type="button">Next</button></nav>
-    <div class="dialog-bottom"><div><p id="player-note"></p><button class="player-variant" id="player-variant" type="button" hidden></button></div><button class="player-variant" id="buffer-video" type="button" hidden>Buffer before playing</button><a id="video-direct" href="assets/olay-short.mp4" target="_blank" rel="noopener">Open HD video</a></div>
+    <div class="dialog-bottom"><div><p id="player-note"></p><button class="player-variant" id="player-variant" type="button" hidden></button></div><button class="player-variant" id="buffer-video" type="button" hidden>Buffer before playing</button><a id="video-direct" href="assets/olay-hook.mp4" target="_blank" rel="noopener">Open HD video</a></div>
     <p id="player-status" class="player-status" role="status" aria-live="polite" hidden></p>
     <p id="player-error" class="player-error" role="alert" hidden>This video couldn’t play. Try again or open the HD video separately.</p>
   </dialog>
