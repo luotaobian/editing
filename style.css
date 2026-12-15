@@ -164,7 +164,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, video:focus-visibl
 .finance { background: #233d48; color: #f6f7ef; }
 .project-card img { position: absolute; inset: 0 0 0 auto; width: 56%; height: 100%; min-height: 0; object-fit: cover; transition: filter .2s; }
 .skincare img { object-position: 50% 26%; }
-.finance img { object-position: 50% 30%; }
+.finance img { object-position: 50% 22%; }
+.finance .card-title { text-wrap: balance; }
 .project-copy { min-width: 0; height: clamp(200px,17.3vw,259px); display: flex; flex-direction: column; align-items: start; padding: clamp(16px, 2.1vw, 34px); }
 .card-type { font-size: 12px; line-height: 1.4; opacity: .84; }
 .card-title { font-size: clamp(25px, 2.9vw, 44px); font-weight: 650; line-height: 1.12; margin-top: auto; letter-spacing: -.045em; }
@@ -780,4 +781,8 @@ dialog::backdrop { background: rgba(12,15,12,.82); backdrop-filter: blur(8px); }
   .identity-role { border-left: 1px solid var(--line); padding-left: 9px; font-size: 12px; }
   .contact-row { gap: 10px; padding: 12px; }
   .copy-button { padding-inline: 12px; }
+}
+
+@media (max-width: 380px) {
+  .project-card .card-play { white-space: nowrap; padding-inline: 7px; gap: 4px; }
 }

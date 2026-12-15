@@ -11,6 +11,7 @@ const playerText = english ? {
   retry: 'Retry buffering',
   interrupted: 'Buffering was interrupted. Retry or press play to continue.',
   hd: 'Open HD video',
+  fourK: 'Open 4K video',
   position: (index, total) => `Short ${index} of ${total}`,
   hook: 'Switch to the 0:48 hook cut',
   custom: 'Switch to the 2:09 full custom edit',
@@ -30,6 +31,7 @@ const playerText = english ? {
   retry: '重试缓冲',
   interrupted: '缓冲中断，可重试或点击画面直接播放。',
   hd: '单独打开高清版 ↗',
+  fourK: '单独打开 4K 版 ↗',
   position: (index, total) => `短视频 ${index} / ${total}`,
   hook: '切换到 0:48 钩子精剪版 ↗',
   custom: '切换到 2:09 完整自制版 ↗',
@@ -40,10 +42,23 @@ const playerText = english ? {
 };
 const works = {
   'mask-stick': {title:'棒状面膜 · 省事直涂',category:'美妆带货 / 素材剪辑练习',src:'assets/mask-stick.mp4',poster:'assets/mask-turn.jpg',portrait:true,note:'前 2 秒痛点大字钩子切入，高对比「一转」「一涂」动效跟上手势，结尾收束产品卖点与行动提示。'},
-  'ai-question': {title:'AI 选股 · 先换个问法',category:'知识口播 / 素材剪辑练习',src:'assets/ai-question.mp4',poster:'assets/ai-question-card.jpg',portrait:true,note:'讲者提到回测时，提问卡逐项补上条件和时间范围。'},
+  'ai-stock': {
+    title: 'AI 真的能选股吗？', category: '财经口播 · 剪辑练习',
+    src: 'assets/2026-12-15/ai-stock.mp4', poster: 'assets/2026-12-15/ai-stock-poster.jpg', portrait: true,
+    note: '用动态图表拆解假信号，再用一张提问卡演示如何让 AI 回测十年数据。'
+  },
   'olay-hook': {title:'OLAY · 母女护肤口播 · 钩子精剪版',category:'美妆口播 · 钩子精剪练习',src:'assets/olay-hook.mp4',poster:'assets/olay-hook-poster.jpg',portrait:true,note:'前 3 秒三联分屏直接进 7 天实测，串联胶原蛋白图解、提拉动效与产品收尾。'},
-  jacket: {title:'肌理翻领外套',category:'商品剪辑练习 · 非品牌委托',src:'assets/jacket-short.mp4',poster:'assets/jacket-short-poster.jpg',portrait:true,note:'从面料、翻领特写切到多色挂拍，最后给出选色选码提示。'},
-  education: {title:'别让孩子一个人承担',category:'知识口播 / 素材剪辑练习',src:'assets/education-short.mp4',poster:'assets/education-short-poster.jpg',portrait:true,note:'用重点字幕带出“陪伴”的建议，片尾用文字收住话题。'},
+  'jacket-tricolor': {
+    title: '肌理翻领外套', category: '服装展示 · 三色快剪练习',
+    src: 'assets/2026-12-15/jacket-tricolor.mp4', poster: 'assets/2026-12-15/jacket-tricolor-poster.jpg', portrait: true,
+    note: '三个领口特写随节拍切换，接上纽扣和织纹细节，最后三色同屏。'
+  },
+  'walk-together': {
+    title: '一起走', category: '夜景运动鞋 · 叙事剪辑练习',
+    src: 'assets/2026-12-15/walk-together.mp4', fourK: 'assets/2026-12-15/walk-together-4k.mp4',
+    poster: 'assets/2026-12-15/walk-together-poster.jpg', portrait: true,
+    note: '在鞋带系紧和脚步落地时加上拟音，用分屏揭示两人穿着同款鞋。'
+  },
   olay: {title:'OLAY · 母女护肤口播 · 完整自制版',category:'自制包装练习 · 非品牌委托',src:'assets/olay-web.mp4',poster:'assets/olay-poster.jpg',portrait:true,note:'同一组素材的 2 分 9 秒完整自制包装版，声音沿用参考片混音。'},
   london: {
     title: '伦敦川流', category: '城市影像 / 个人创作',
@@ -63,25 +78,25 @@ const englishWorks = {
     category: 'Skincare product demo · Practice edit',
     note: 'Opens with a 2-second hook straight into face application, tracks the twist and apply gestures with high-contrast callouts, and finishes with a product CTA.'
   },
-  'ai-question': {
-    title: 'AI Stock Picks: Ask a Better Question',
-    category: 'Talking-head explainer · Practice edit',
-    note: 'As the presenter mentions backtesting, the prompt card reveals the criteria and time frame one at a time.'
+  'ai-stock': {
+    title: 'Can AI Really Pick Stocks?',
+    category: 'Finance explainer · Practice edit',
+    note: 'Animated charts illustrate a false signal. A prompt card then shows how to ask AI to test a strategy against ten years of data.'
   },
   'olay-hook': {
     title: 'OLAY Mother & Daughter Skincare: Hook Cut',
     category: 'Skincare ad · Hook practice edit',
     note: 'Opens on a 3-panel 7-day test hook, then flows through the collagen infographic, upward-lift graphics and a clean product close.'
   },
-  jacket: {
+  'jacket-tricolor': {
     title: 'Textured Collared Jacket',
-    category: 'Product demo · Independent practice edit',
-    note: 'Detail shots of the fabric and collar lead into colour options and a brief sizing guide.'
+    category: 'Fashion · Independent practice edit',
+    note: 'Three collar close-ups cut to the beat, followed by the button and fabric details and a three-way split screen.'
   },
-  education: {
-    title: 'Supporting Kids After a Setback',
-    category: 'Talking-head explainer · Practice edit',
-    note: 'Key captions highlight the advice on supporting a child after an exam setback, and a final text card closes the piece.'
+  'walk-together': {
+    title: 'Walk Together',
+    category: 'Trainers at night · Practice edit',
+    note: 'I added sound effects as the knot tightens and the shoes hit the ground, then used a split screen to reveal the matching trainers.'
   },
   olay: {
     title: 'OLAY Mother & Daughter Skincare: Full Custom Edit',
@@ -104,14 +119,14 @@ const englishWorks = {
     note: 'I wrote, directed, edited, graded and handled sound post-production. This breakdown looks at cuts on action and reaction shots.'
   }
 };
-const shortOrder = ['olay-hook','mask-stick','ai-question','jacket','education'];
+const shortOrder = ['olay-hook','mask-stick','ai-stock','jacket-tricolor','walk-together'];
 // Exact release sizes also detect truncated files or a host that returns an HTML page.
 const smallMedia = {
   'mask-stick': {file:'assets/mask-stick-lite.mp4', bytes:542994},
-  'ai-question': {file:'assets/ai-question-lite.mp4', bytes:692359},
+  'ai-stock': {file:'assets/2026-12-15/ai-stock-mobile.mp4', bytes:8135388},
   'olay-hook': {file:'assets/olay-hook-mobile.mp4', bytes:2758889},
-  jacket: {file:'assets/jacket-short-mobile.mp4', bytes:721185},
-  education: {file:'assets/education-short-mobile.mp4', bytes:2479888},
+  'jacket-tricolor': {file:'assets/2026-12-15/jacket-tricolor-mobile.mp4', bytes:1320585},
+  'walk-together': {file:'assets/2026-12-15/walk-together-mobile.mp4', bytes:2751782},
   olay: {file:'assets/olay-web-mobile.mp4', bytes:8718899},
   london: {file:'assets/london-flow-mobile.mp4', bytes:2322389},
   rat: {file:'assets/rat-film-mobile.mp4', bytes:22317163},
@@ -324,8 +339,8 @@ function showWork(key, trigger, startTime = 0){
   // Small screens and touch devices use the lighter copy for inline playback.
   const lightPlayback = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches || navigator.connection?.saveData;
   const direct = document.querySelector('#video-direct');
-  direct.href = work.src;
-  direct.textContent = playerText.hd;
+  direct.href = work.fourK || work.src;
+  direct.textContent = work.fourK ? playerText.fourK : playerText.hd;
   playbackSource = lightPlayback ? smallMedia[key].file : work.src;
   video.preload = startTime > 0 ? 'auto' : 'none';
   restoreSource(playbackSource);
